@@ -1,0 +1,233 @@
+export const REFERENCES = [
+  {
+    "id": "ref-01",
+    "title": "Aurora light field",
+    "category": "Exterior",
+    "technique": "Painterly light dispersion",
+    "image": "/inspirations/references/ref-01-aurora-landscape.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-042928).png",
+    "analysis": "A luminous, feathered band moves through a dark landscape, with layered atmospheric depth.",
+    "hostellerDirection": "Translate the light source into a restrained Yellow-to-Cream glow, held by Ink and Secondary. Keep the landscape image itself separate from the gradient treatment."
+  },
+  {
+    "id": "ref-02",
+    "title": "Segmented horizon scan",
+    "category": "Exterior",
+    "technique": "Vertical tonal bands",
+    "image": "/inspirations/references/ref-02-segmented-horizon.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "Screenshot 2026-12-28 at 9.59.47 AM.png",
+    "analysis": "A dark horizon is divided into broad vertical tonal panels with a narrow dusk light at the horizon.",
+    "hostellerDirection": "Use layered Ink and Secondary panels with a fine Cream/Yellow horizon. Useful for destination countdowns and location-led stories."
+  },
+  {
+    "id": "ref-03",
+    "title": "Blue-hour horizon",
+    "category": "Exterior",
+    "technique": "Atmospheric horizon fade",
+    "image": "/inspirations/references/ref-03-blue-hour-horizon.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043008).png",
+    "analysis": "A calm landscape moves from deep blue overhead into a warm, narrow sunset band.",
+    "hostellerDirection": "Reinterpret with Ink at the upper edge, Soft Tint through the horizon, and a small Yellow highlight. Avoid introducing blue as a brand colour."
+  },
+  {
+    "id": "ref-04",
+    "title": "Luminous portal",
+    "category": "Exterior",
+    "technique": "Soft arch / radial glow",
+    "image": "/inspirations/references/ref-04-luminous-portal.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043018).png",
+    "analysis": "A bright vertical opening is surrounded by a soft, diffused frame and deep atmospheric shadow.",
+    "hostellerDirection": "Build a Cream opening with Yellow glow and Ink framing. Suitable for 'discover somewhere new' campaign art."
+  },
+  {
+    "id": "ref-05",
+    "title": "Layered mountain light",
+    "category": "Exterior",
+    "technique": "Painterly colour diffusion",
+    "image": "/inspirations/references/ref-05-iridescent-mountains.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043031).png",
+    "analysis": "Mountain-like layers overlap with soft, painterly light and a luminous central ridge.",
+    "hostellerDirection": "Use overlapping Cream, Soft Tint and Yellow light ribbons over Ink/Secondary terrain. Keep the shapes organic rather than literal mountain clip-art."
+  },
+  {
+    "id": "ref-06",
+    "title": "Soft neon frame",
+    "category": "Effects",
+    "technique": "Rounded glow / edge diffusion",
+    "image": "/inspirations/references/ref-06-neon-frame.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "Screenshot 2026-12-28 at 10.01.35 AM.png",
+    "analysis": "A rounded rectangular core is surrounded by a bright, soft-edged luminous border.",
+    "hostellerDirection": "Create an Ink centre with a Soft Tint and Yellow perimeter glow. Do not import the reference's violet hue."
+  },
+  {
+    "id": "ref-07",
+    "title": "Layered glow frame",
+    "category": "Effects",
+    "technique": "Nested colour fields",
+    "image": "/inspirations/references/ref-07-layered-glow-frame.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "Screenshot 2026-12-28 at 10.01.43 AM.png",
+    "analysis": "Nested rounded shapes create a dimensional frame with stacked luminous colour zones.",
+    "hostellerDirection": "Translate into concentric Ink, Secondary, Soft Tint and Yellow fields with controlled edge contrast."
+  },
+  {
+    "id": "ref-08",
+    "title": "Nested portal",
+    "category": "Effects",
+    "technique": "Repeated geometry / grain",
+    "image": "/inspirations/references/ref-08-nested-portal.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043158).png",
+    "analysis": "Repeated rounded portals create depth, with a grainy glow around the central frame.",
+    "hostellerDirection": "Use repeated Cream and Yellow portal frames, subtle grain, and an Ink centre."
+  },
+  {
+    "id": "ref-09",
+    "title": "Radial light burst",
+    "category": "Effects",
+    "technique": "Symmetric focal rays",
+    "image": "/inspirations/references/ref-09-radial-portrait-light.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043210).png",
+    "analysis": "Light rays converge behind a central subject, creating a dramatic symmetrical focal point.",
+    "hostellerDirection": "Build a warm Yellow/Cream burst around a person or destination image, anchored by Ink negative space."
+  },
+  {
+    "id": "ref-10",
+    "title": "Cross-light burst",
+    "category": "Effects",
+    "technique": "Axis-based light rays",
+    "image": "/inspirations/references/ref-10-cross-light-burst.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043219).png",
+    "analysis": "Narrow horizontal and vertical rays converge at one point, with a bright central focal.",
+    "hostellerDirection": "Use a four-direction Yellow light burst over Ink for event announcements and launch graphics."
+  },
+  {
+    "id": "ref-11",
+    "title": "Spotlight fade",
+    "category": "Effects",
+    "technique": "Bottom illumination",
+    "image": "/inspirations/references/ref-11-spotlight-fade.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043229).png",
+    "analysis": "A dark field gives way to a concentrated, soft light pool near the lower edge.",
+    "hostellerDirection": "Use Ink negative space with a Cream/Yellow spotlight to stage a property image, CTA or event detail."
+  },
+  {
+    "id": "ref-12",
+    "title": "Chromatic object edge",
+    "category": "Effects",
+    "technique": "Reflective / refractive edge",
+    "image": "/inspirations/references/ref-12-chromatic-object.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043238).png",
+    "analysis": "A central object is surrounded by colour-separated reflective edges and a textured glow.",
+    "hostellerDirection": "Use a controlled Cream/Yellow rim and Secondary shadow to create a polished, atmospheric brand object."
+  },
+  {
+    "id": "ref-13",
+    "title": "Liquid glass layers",
+    "category": "Effects",
+    "technique": "Stacked translucent layers",
+    "image": "/inspirations/references/ref-13-liquid-glass-layers.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "Screenshot 2026-12-28 at 10.02.52 AM.png",
+    "analysis": "Stacked glossy, translucent forms create a sculptural layered object with strong colour reflections.",
+    "hostellerDirection": "Translate into layered translucent panels using opacity and the six brand colours, rather than adding rainbow hues."
+  },
+  {
+    "id": "ref-14",
+    "title": "Oversized type grid",
+    "category": "Social",
+    "technique": "Scale / split typography",
+    "image": "/inspirations/references/ref-14-oversized-type-grid.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043325).png",
+    "analysis": "Large cropped numerals and letterforms are arranged in a high-contrast modular grid.",
+    "hostellerDirection": "Build bold typographic destination numbers and oversized words using Ink, Cream and Yellow panels."
+  },
+  {
+    "id": "ref-15",
+    "title": "Radiant beam launch",
+    "category": "Social",
+    "technique": "Central spark / light beam",
+    "image": "/inspirations/references/ref-15-radiant-beam.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043354).png",
+    "analysis": "A small centre mark launches soft beams outward, creating directional energy and a clear message zone.",
+    "hostellerDirection": "Use a small Hosteller-inspired mark or dot with Cream/Yellow beams and concise copy. Keep the beam palette brand-true."
+  },
+  {
+    "id": "ref-16",
+    "title": "Capsule statement",
+    "category": "Social",
+    "technique": "Pill-shaped message field",
+    "image": "/inspirations/references/ref-16-capsule-statement.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043407).png",
+    "analysis": "A dark, rounded capsule sits inside a saturated halo, making the message feel immediate and focused.",
+    "hostellerDirection": "Use an Ink capsule on a Cream/Yellow glow, with a short CTA. Strong for offers, announcements and community prompts."
+  },
+  {
+    "id": "ref-17",
+    "title": "Halftone billboard",
+    "category": "Social",
+    "technique": "Dot dispersion / large format",
+    "image": "/inspirations/references/ref-17-halftone-billboard.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043419).png",
+    "analysis": "A warm, dark billboard uses a dispersing dot field that converges toward a small line of text.",
+    "hostellerDirection": "Use an Ink billboard with Yellow/Cream dot dispersion and minimal destination or event copy."
+  },
+  {
+    "id": "ref-18",
+    "title": "Photo-led social system",
+    "category": "Social",
+    "technique": "Image + gradient overlay",
+    "image": "/inspirations/references/ref-18-photo-led-social-system.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043428).png",
+    "analysis": "A set of social tiles combines photography, blue tonal fades, large headlines and minimal UI details.",
+    "hostellerDirection": "Use actual Hosteller property/people photographs with a brand-colour gradient overlay and strong typographic hierarchy."
+  },
+  {
+    "id": "ref-19",
+    "title": "Editorial info carousel",
+    "category": "Social",
+    "technique": "Lifestyle + data overlays",
+    "image": "/inspirations/references/ref-19-editorial-info-carousel.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043443).png",
+    "analysis": "A carousel mixes lifestyle photography, structured annotations, line diagrams and editorial captions.",
+    "hostellerDirection": "Use travel/lifestyle photography with Cream/Ink type, Yellow data markers and Hairline connector rules."
+  },
+  {
+    "id": "ref-20",
+    "title": "Brand bento system",
+    "category": "Social",
+    "technique": "Identity / palette / social / web",
+    "image": "/inspirations/references/ref-20-brand-bento-system.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043458).png",
+    "analysis": "A brand board presents logo, palette, typography, social tiles and web layouts as one visual system.",
+    "hostellerDirection": "Build a Hosteller campaign board that shows how one gradient family carries across identity, social, web and campaign assets."
+  },
+  {
+    "id": "ref-21",
+    "title": "Gradient digital campaign",
+    "category": "Social",
+    "technique": "Radial gradient / UI showcase",
+    "image": "/inspirations/references/ref-21-gradient-digital-campaign.webp",
+    "source": "User-supplied Pinterest board screenshot",
+    "sourceFile": "image(20261228-043504).png",
+    "analysis": "A bright radial gradient identity is demonstrated across device, web, and social compositions.",
+    "hostellerDirection": "Use Yellow/Cream/Ink radial fields and interface-like cards to preview a cohesive digital campaign."
+  }
+];

@@ -1,0 +1,602 @@
+
+.photo-studio-embedded .interior-builder {
+  min-height: 100vh;
+  background: #f8f8f6;
+  color: #292820;
+}
+
+.photo-studio-embedded .builder-topbar {
+  height: 65px;
+  padding: 0 5%;
+  background: #fff;
+  border-bottom: 1px solid #eeede8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.photo-studio-embedded .back-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 0;
+  background: none;
+  color: #68665e;
+  font-size: 11px;
+}
+
+.photo-studio-embedded .back-button:hover {
+  color: #a18432;
+}
+
+.photo-studio-embedded .builder-breadcrumb {
+  color: #aaa69c;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.photo-studio-embedded .builder-breadcrumb strong {
+  color: #39372f;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .builder-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  color: #77756e;
+}
+
+.photo-studio-embedded .builder-container {
+  max-width: 1440px;
+  margin: auto;
+  padding: 40px 5% 70px;
+}
+
+.photo-studio-embedded .builder-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.photo-studio-embedded .builder-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a18432;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.photo-studio-embedded .builder-heading h1 {
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(29px, 3vw, 39px);
+  letter-spacing: -0.055em;
+  margin: 13px 0 8px;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .builder-heading p {
+  max-width: 590px;
+  color: #858279;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.photo-studio-embedded .builder-heading-icon {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #f2ecd9;
+  color: #8e793e;
+}
+
+.photo-studio-embedded .builder-progress {
+  padding: 16px 19px;
+  border: 1px solid #eeede8;
+  border-radius: 9px;
+  background: #fff;
+  margin-bottom: 22px;
+}
+
+.photo-studio-embedded .progress-copy {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.photo-studio-embedded .progress-copy span {
+  color: #99968d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.photo-studio-embedded .progress-copy strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .progress-track {
+  height: 4px;
+  border-radius: 5px;
+  background: #efeee9;
+  overflow: hidden;
+}
+
+.photo-studio-embedded .progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #c1a34b;
+  transition: width 0.25s ease;
+}
+
+.photo-studio-embedded .builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(310px, 0.85fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.photo-studio-embedded .form-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.photo-studio-embedded .form-section {
+  padding: 23px;
+  border: 1px solid #eeede8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.photo-studio-embedded .form-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 23px;
+}
+
+.photo-studio-embedded .section-index {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: #f6f1df;
+  color: #9b8134;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.photo-studio-embedded .form-section-heading h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 1px 0 5px;
+}
+
+.photo-studio-embedded .form-section-heading p {
+  color: #99968d;
+  font-size: 10px;
+  margin: 0;
+}
+
+.photo-studio-embedded .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px 16px;
+}
+
+.photo-studio-embedded .form-grid.single-column {
+  grid-template-columns: 1fr;
+  margin-top: 20px;
+}
+
+.photo-studio-embedded .interior-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 8px;
+}
+
+.photo-studio-embedded .field-label {
+  color: #514f47;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .required-mark {
+  color: #b47b50;
+  margin-left: 3px;
+}
+
+.photo-studio-embedded .interior-field input, .photo-studio-embedded .interior-field select, .photo-studio-embedded .interior-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #e9e7df;
+  border-radius: 6px;
+  background: #fff;
+  color: #39372f;
+  padding: 11px 12px;
+  font-size: 11px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.photo-studio-embedded .interior-field input, .photo-studio-embedded .interior-field select {
+  height: 39px;
+}
+
+.photo-studio-embedded .interior-field input::placeholder, .photo-studio-embedded .interior-field textarea::placeholder {
+  color: #b2afa6;
+}
+
+.photo-studio-embedded .interior-field select {
+  cursor: pointer;
+}
+
+.photo-studio-embedded .interior-field input:focus, .photo-studio-embedded .interior-field select:focus, .photo-studio-embedded .interior-field textarea:focus {
+  border-color: #c2a34c;
+}
+
+.photo-studio-embedded .interior-field textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.photo-studio-embedded .field-hint {
+  color: #aaa69c;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.photo-studio-embedded .conditional-panel {
+  margin-top: 21px;
+  padding: 15px;
+  border: 1px solid #eeeae0;
+  border-radius: 8px;
+  background: #fcfbf7;
+}
+
+.photo-studio-embedded .conditional-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.photo-studio-embedded .conditional-copy strong {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .conditional-copy span {
+  color: #99968d;
+  font-size: 9px;
+}
+
+.photo-studio-embedded .segmented-options {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 6px;
+  background: #f0eee7;
+}
+
+.photo-studio-embedded .segmented-options button {
+  min-width: 65px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  padding: 7px 12px;
+  color: #858177;
+  font-size: 10px;
+}
+
+.photo-studio-embedded .segmented-options button.selected {
+  background: #fff;
+  color: #292820;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.07);
+  font-weight: 600;
+}
+
+.photo-studio-embedded .conditional-field {
+  max-width: 320px;
+  margin-top: 16px;
+}
+
+.photo-studio-embedded .choice-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.photo-studio-embedded .choice-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid #e9e7df;
+  border-radius: 5px;
+  background: #fff;
+  color: #77756e;
+  font-size: 10px;
+  transition: 0.15s ease;
+}
+
+.photo-studio-embedded .choice-chip:hover {
+  border-color: #c9b778;
+}
+
+.photo-studio-embedded .choice-chip.selected {
+  border-color: #c3a64e;
+  background: #faf6e9;
+  color: #74602b;
+}
+
+.photo-studio-embedded .form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px;
+}
+
+.photo-studio-embedded .reset-button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: none;
+  color: #858177;
+  font-size: 10px;
+}
+
+.photo-studio-embedded .reset-button:hover {
+  color: #292820;
+}
+
+.photo-studio-embedded .form-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #aaa69c;
+  font-size: 9px;
+}
+
+.photo-studio-embedded .prompt-column {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.photo-studio-embedded .prompt-card {
+  padding: 20px;
+  border: 1px solid #e9e5d8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.photo-studio-embedded .prompt-card-heading, .photo-studio-embedded .prompt-card-title {
+  display: flex;
+  align-items: center;
+}
+
+.photo-studio-embedded .prompt-card-heading {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.photo-studio-embedded .prompt-card-title {
+  gap: 10px;
+}
+
+.photo-studio-embedded .prompt-sparkle {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f5efd9;
+  color: #947a34;
+}
+
+.photo-studio-embedded .prompt-card-title span {
+  color: #a19d91;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.photo-studio-embedded .prompt-card-title h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 13px;
+  margin: 3px 0 0;
+}
+
+.photo-studio-embedded .live-indicator {
+  color: #6d936c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.photo-studio-embedded .prompt-intro {
+  color: #96938b;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 17px;
+}
+
+.photo-studio-embedded .prompt-divider {
+  height: 1px;
+  background: #efeee9;
+  margin: 15px 0;
+}
+
+.photo-studio-embedded .prompt-preview {
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.photo-studio-embedded .prompt-preview p {
+  color: #69675e;
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 0 0 13px;
+  overflow-wrap: anywhere;
+}
+
+.photo-studio-embedded .prompt-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 15px;
+  margin-top: 7px;
+  border-top: 1px solid #efeee9;
+}
+
+.photo-studio-embedded .preview-toggle {
+  border: 0;
+  background: none;
+  color: #858177;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+}
+
+.photo-studio-embedded .copy-prompt-button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 13px;
+  background: #292820;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.photo-studio-embedded .copy-prompt-button:hover:not(:disabled) {
+  background: #514b38;
+}
+
+.photo-studio-embedded .copy-prompt-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.photo-studio-embedded .prompt-validation {
+  margin-top: 12px;
+  color: #a18432;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.photo-studio-embedded .brand-guardrail {
+  padding: 17px;
+  border: 1px solid #e9e2ce;
+  border-radius: 9px;
+  background: #fbf8ee;
+}
+
+.photo-studio-embedded .guardrail-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #88743b;
+  font-size: 11px;
+}
+
+.photo-studio-embedded .brand-guardrail ul {
+  margin: 13px 0 0;
+  padding-left: 17px;
+  color: #827d6e;
+  font-size: 9px;
+  line-height: 1.9;
+}
+
+.photo-studio-embedded .prompt-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 13px;
+  border: 1px solid #eeede8;
+  border-radius: 8px;
+  color: #99968d;
+  background: #fff;
+}
+
+.photo-studio-embedded .prompt-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.photo-studio-embedded .prompt-note p {
+  font-size: 9px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+ (max-width: 1000px)  {
+  .photo-studio-embedded .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-studio-embedded .prompt-column {
+    position: static;
+  }
+
+  .photo-studio-embedded .prompt-preview {
+    max-height: 400px;
+  }
+}
+
+ (max-width: 650px)  {
+  .photo-studio-embedded .builder-topbar {
+    padding: 0 16px;
+  }
+
+  .photo-studio-embedded .builder-breadcrumb, .photo-studio-embedded .builder-status {
+    display: none;
+  }
+
+  .photo-studio-embedded .builder-container {
+    padding: 25px 15px 45px;
+  }
+
+  .photo-studio-embedded .builder-heading-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .photo-studio-embedded .form-section {
+    padding: 17px;
+  }
+
+  .photo-studio-embedded .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-studio-embedded .form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
