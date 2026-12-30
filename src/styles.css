@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{font-family:'DM Sans',sans-serif;color:#181818;background:#FAFAEF;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--cream:#FAFAEF;--ink:#181818;--yellow:#FFE700;--tint:#FBF4C0;--secondary:#646464;--hairline:#E2DECC}
 *{box-sizing:border-box}body{margin:0;min-width:320px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}
 .app-shell{width:min(1600px,100%);margin:auto;padding:0 5.2%}
@@ -1627,4 +1626,81 @@ body {
 @media (max-width: 760px) {
   .brand-nav-parent::after { content: attr(data-short); color: var(--ui-text); font-weight: 700; font-size: 11px; }
   .brand-nav-parent svg { display: none; }
+}
+
+/* Shared workspace */
+.app-shell {grid-template-columns:232px minmax(0,1fr)}
+.app-shell[data-theme=light] {--ui-bg:#fff;--ui-sidebar:#f8f8f6;--ui-border:#e7e7e4;--ui-hover:#eeeeeb}
+.app-shell[data-theme=dark] {--ui-bg:#181818;--ui-sidebar:#1d1d1d;--ui-panel:#212121;--ui-border:#343434;--ui-hover:#303030;--ui-muted:#b6b6b2}
+.app-shell .sidebar-brand {min-height:76px;padding:0 20px;align-items:flex-start;border:0}
+.app-shell .sidebar-brand-home {align-items:flex-start}
+.app-shell .sidebar-logo {width:150px;height:auto}
+.app-shell .sidebar-brand-label {display:none}
+.sidebar :is(.brand-nav-parent,.brand-nav-item,.sidebar-footer-action) {min-height:36px;font-size:14px;font-weight:400;color:var(--ui-text);padding:0 20px;justify-content:space-between}
+.sidebar .brand-nav-item.is-nested {padding-left:32px;color:var(--ui-muted);font-size:13px}
+.sidebar .brand-nav-item.is-active {color:var(--ui-text);font-weight:600}
+.sidebar .brand-nav-item.is-active:before {background:#ffe700;width:3px}
+.sidebar .brand-nav-parent svg {width:14px;color:var(--ui-muted)}
+.sidebar .sidebar-footer-action {justify-content:flex-start}
+.app-shell .workspace-topbar {background:var(--ui-bg);box-shadow:none;height:56px}
+.workspace-context strong,.workspace-context-label {font:500 13px 'DM Sans',sans-serif;letter-spacing:0;text-transform:none}
+.app-shell .workspace-search-trigger {border:none;background:none}
+.app-content>.view {max-width:1280px;margin-inline:auto}
+.app-content .brand-guide-page {max-width:1100px}
+.app-shell :is(.brand-guide-heading h1,.home-page h1,.il-heading h1,.section-heading h1) {font:500 clamp(30px,3.4vw,46px)/1.14 'DM Sans',sans-serif;letter-spacing:-.045em}
+.app-shell :is(.guide-section-heading h2,.guide-highlight-card h3,.guide-rule-content h3) {font-family:'DM Sans',sans-serif;font-weight:500;letter-spacing:-.026em}
+.app-shell .guide-section-heading h2 {font-size:25px}
+.app-shell :is(.guide-rule-content p,.guide-rule-content ul,.guide-highlight-card p,.brand-guide-heading p) {font-size:15px;line-height:1.65;max-width:68ch}
+.app-shell :is(.guide-highlight-card,.local-info-card,.guide-type-card,.guide-resource-card,.il-toolbar) {background:transparent;box-shadow:none;border:0;border-top:1px solid var(--ui-border);border-radius:0;padding-inline:0}
+.app-shell .guide-section {padding:42px 0}
+.app-shell .guide-source-link {border:0;background:none;color:var(--ui-muted);padding-inline:0}
+.app-shell[data-theme] .home-search-shell {box-shadow:none;animation:none;background:var(--ui-border);transform:none;padding:1px}
+.app-shell[data-theme] .home-search-shell.is-focused {background:var(--ui-text)}
+.app-shell .home-search-composition {max-width:640px}
+.app-shell .home-search-field {background:var(--ui-panel);min-height:56px}
+.app-shell .home-quick-links {margin-top:24px}
+.hub-menu,.menu-shade {display:none}
+@media(max-width:760px){
+  .app-shell {display:block}
+  .app-shell .sidebar {display:none;position:fixed;top:56px;left:0;z-index:102;width:min(285px,85vw);height:calc(100dvh - 56px);min-height:0}
+  .app-shell[data-menu=true] .sidebar {display:flex}
+  .sidebar :is(.brand-nav-parent,.brand-nav-item,.sidebar-footer-action)>span,.sidebar .brand-nav-parent svg,.sidebar .brand-nav-children {display:block}
+  .sidebar :is(.brand-nav-parent,.brand-nav-item):after {display:none}
+  .sidebar :is(.brand-nav-parent,.brand-nav-item,.sidebar-footer-action) {min-height:42px}
+  .hub-menu {display:flex;padding:8px;border:0;background:none;color:inherit}
+  .menu-shade {display:block;position:fixed;inset:56px 0 0;background:#0005;border:0;z-index:101}
+  .app-shell .workspace-topbar {position:sticky;top:0;z-index:103}
+  .app-shell .app-content {padding-inline:18px}
+  .app-shell .guide-section {padding:28px 0}
+  .app-shell .guide-rule-card {grid-template-columns:minmax(0,1fr)}
+}
+.app-shell .sidebar-brand::after {display:none}
+.app-shell .sidebar-logo {display:block}
+
+.app-shell .home-search-composition h1 {margin:0 0 clamp(32px,4vw,52px)}
+.app-shell[data-theme] .home-search-shell,.app-shell[data-theme] .home-search-shell.is-focused {
+  background:linear-gradient(112deg,#e2decc,#fbf4c0 22%,#ffe700 49%,#e2decc 78%,#fbf4c0);
+  padding:2px;box-shadow:0 6px 28px #ffe7001a;
+}
+.app-shell[data-theme] .home-search-shell.is-focused {box-shadow:0 4px 28px #ffe70038}
+.sidebar :is(.brand-nav-parent,.brand-nav-item) {justify-content:flex-start}
+.sidebar .brand-nav-parent svg:first-child {width:17px;color:inherit}
+.sidebar .brand-nav-parent svg:last-child {margin-left:auto}
+.sidebar .brand-nav-item.is-nested {padding-left:49px}
+.sidebar .sidebar-footer-action svg,.sidebar .brand-nav svg {flex-shrink:0}
+@media(min-width:761px){
+  .app-shell[data-compact=true] {grid-template-columns:68px minmax(0,1fr)}
+  [data-compact=true] .sidebar :is(span,.brand-nav-children,.brand-nav-parent svg:last-child) {display:none}
+  [data-compact=true] .sidebar :is(button,.sidebar-brand) {padding:0;justify-content:center;align-items:center}
+  [data-compact=true] .sidebar .sidebar-logo {width:25px}
+  [data-compact=true] .sidebar .brand-nav-parent.parent-active {background:var(--ui-hover)}
+}
+@media(max-width:760px){.sidebar .rail-toggle {display:none}}
+
+@media (prefers-reduced-motion: no-preference) {
+  .app-shell[data-theme] .home-search-shell,
+  .app-shell[data-theme] .home-search-shell.is-focused {
+    background-size: 220% 100%;
+    animation: home-search-glow 6s ease-in-out infinite;
+  }
 }

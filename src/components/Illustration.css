@@ -1,0 +1,55 @@
+.th-illustration {max-width:1100px;margin:auto;color:var(--ui-text)}
+.th-illustration .guidebook {padding:30px 0 55px}
+.th-illustration .book-body section:focus {outline:none}
+.th-illustration .book-body section {padding-bottom:38px;border-bottom:1px solid var(--ui-border)}
+.th-illustration .book-body figcaption {padding-top:14px}
+.th-illustration strong {display:block;font-size:18px;line-height:1.3;letter-spacing:-.025em;font-weight:600;color:var(--ui-text);margin-bottom:6px}
+.th-illustration small {font:12px 'IBM Plex Mono',monospace;letter-spacing:.06em}
+.th-illustration .book-tools {margin:16px 0;gap:6px}
+.th-illustration .book-tools a {margin-right:18px}
+.th-illustration .book-tools button {border-radius:5px}
+.th-illustration .book-body .th-link,.th-motif button {text-decoration:underline}
+.th-drawing {display:block;width:100%;height:auto;overflow:hidden;background:#fafaef}
+.th-strip,.th-inks,.th-motif,.th-study,.th-strokes,.th-uses {display:grid;gap:16px;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr))}
+.th-frame {display:flex;justify-content:center;align-items:center;aspect-ratio:1;background:#faf9f1;overflow:hidden}
+.th-frame .th-drawing {width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0}
+.th-motif,.th-study {align-items:center;gap:4%}
+.th-motif {grid-template-columns:1fr 1.65fr 1.25fr}
+.th-motif>div:first-child {display:grid;justify-items:center;gap:14px}
+.th-motif img {width:100%;background:#181818}
+.th-study,.th-strokes {grid-template-columns:repeat(2,minmax(0,1fr))}
+.th-study>div {max-width:36ch}
+.th-study .th-drawing {max-width:475px;margin:auto}
+.th-inks {gap:0}
+.th-inks div {display:grid;padding:8%;min-height:170px;align-content:start}
+.th-inks span {margin-top:35px;font-size:14px}
+.th-uses {grid-template-columns:1fr 1.8fr;background:var(--ui-panel-alt);padding:4%;align-items:center;gap:5%}
+.th-uses>div,.th-canvas {background:#fafaef;color:#181818;padding:6%}
+.th-uses strong,.th-canvas strong {color:#181818;font:400 3.6cqw/1.06 'Roboto Slab',serif;margin:10px 0}
+.th-poster {text-align:center}
+.th-invite {display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:5%}
+.th-uses small {font:700 clamp(9px,1.1cqw,13px) 'DM Sans',sans-serif;letter-spacing:.14em}
+.th-uses span {font-size:clamp(13px,1.6cqw,18px)}
+.th-strokes svg {display:block;background:#fafaef}
+.th-canvas {position:relative;display:flex;justify-content:center;align-items:center;flex-direction:column;max-width:520px;margin:auto;aspect-ratio:1;padding:0;container-type:inline-size}
+.th-canvas strong {font-size:9cqw;margin:0}
+.th-canvas .th-drawing {width:78%}
+.th-canvas.format-1 {max-width:none;aspect-ratio:16/9;flex-direction:row;gap:4%}
+.th-canvas.format-1 strong {width:36%;font-size:7cqw}
+.th-canvas.format-1 .th-drawing {width:48%}
+.th-canvas.format-2 {aspect-ratio:4/5;gap:8%}
+.th-canvas.guides:after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#2679ac77 1px,transparent 1px),linear-gradient(#2679ac77 1px,transparent 1px);background-size:25% 25%;outline:1px solid #2679ac77}
+@container(max-width:740px){
+  .th-motif,.th-uses,.th-study,.th-strokes {grid-template-columns:1fr;gap:18px}
+  .th-motif {grid-template-columns:1fr 2fr}
+  .th-motif>div:last-child {grid-column:1/-1}
+  .th-motif small {font-size:10px}
+  .th-poster {width:78%;margin:auto}
+  .th-uses strong {font-size:5.4cqw}
+  .th-strip {gap:10px}
+}
+@container(max-width:540px){
+  .th-strip,.th-inks {grid-template-columns:1fr}
+  .th-inks div {min-height:0;padding:16px}
+  .th-inks span {margin-top:6px}
+}

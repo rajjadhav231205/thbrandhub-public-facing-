@@ -1,8 +1,6 @@
 import React from 'react';
 import { Copy, Download, Plus, RotateCcw, Upload, X } from 'lucide-react';
 import { COLORS, QUICK_COMBINATIONS } from '../data/colors.js';
-import MotionStudio from './MotionStudio.jsx';
-import MotionLayer from './MotionLayer.jsx';
 import ApplicationUseCases from './ApplicationUseCases.jsx';
 
 const DIRECTIONS = [
@@ -17,7 +15,7 @@ const DIRECTIONS = [
 export default function Generator({
   colors, setColors, gradientType, setGradientType, angle, setAngle, origin, setOrigin,
   headline, setHeadline, description, setDescription, cta, setCta, textTone, setTextTone,
-  gradientCSS, textColor, onReset, onCopy, onExport, motion, setMotion, photo, setPhoto,
+  gradientCSS, textColor, onReset, onCopy, onExport, photo, setPhoto,
 }) {
   const handleStopChange = (index, hex) => setColors((current) => current.map((color, i) => i === index ? hex : color));
 
@@ -54,7 +52,7 @@ export default function Generator({
     reader.readAsDataURL(file);
   };
 
-  const useCaseProps = { gradientCSS, colors, textColor, headline, description, cta, photo, motion };
+  const useCaseProps = { gradientCSS, colors, textColor, headline, description, cta, photo };
 
   return (
     <section className="view generator-view">
@@ -74,18 +72,12 @@ export default function Generator({
           </div>
 
           <div
-            className={`brand-preview motion-host motion-${motion.style}`}
+            className="brand-preview"
             style={{
               background: gradientCSS,
               color: textColor,
-              '--motion-duration': `${Math.max(1.6, 8 / motion.speed)}s`,
-              '--motion-opacity': motion.intensity / 100,
-              '--motion-a': colors[0],
-              '--motion-b': colors[colors.length - 1],
-              '--motion-angle': motion.direction === 'vertical' ? '180deg' : motion.direction === 'horizontal' ? '90deg' : '135deg',
             }}
           >
-            <MotionLayer settings={motion} colors={colors} gradientCSS={gradientCSS} />
             <div className="preview-logo-wrap">
               <img src={textColor === '#FAFAEF' ? '/hosteller-logo-cream.png' : '/hosteller-logo.png'} alt="The Hosteller" className="preview-logo" />
             </div>
@@ -214,7 +206,6 @@ export default function Generator({
         </aside>
       </div>
 
-      <MotionStudio settings={motion} onChange={setMotion} />
       <ApplicationUseCases {...useCaseProps} />
     </section>
   );

@@ -48,7 +48,7 @@ The complete Phosphor SVG collection is bundled in `public/icons/phosphor/`:
 - 6 weights: Regular, Light, Thin, Bold, Fill and Duotone
 - 9,072 local SVG files in total
 - 7 preview sizes: 16, 20, 24, 32, 48, 64 and 96px
-- 8 custom Hosteller 3D SVG assets in `public/icons/3d/`
+- 180 custom Hosteller 3D PNG assets in `public/icons/3d/`
 
 The icon viewer loads SVGs from the local project. It does not redirect to an icon website, use a remote CDN, or require the Phosphor React package. Search, category filters, weight controls, colour controls, local SVG copy and download are included.
 

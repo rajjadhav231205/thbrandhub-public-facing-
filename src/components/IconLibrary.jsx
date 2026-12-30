@@ -103,7 +103,7 @@ export default function IconLibrary({ theme = 'light' }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [subcategory, setSubcategory] = useState('all');
-  const [collection, setCollection] = useState('phosphor');
+  const [collection, setCollection] = useState(() => location.hash === '#icon-library-3d' ? '3d' : 'phosphor');
   const [weight, setWeight] = useState('Regular');
   const [size, setSize] = useState(32);
   const [selected, setSelected] = useState(null);
@@ -125,8 +125,11 @@ export default function IconLibrary({ theme = 'light' }) {
   const source = collection === 'phosphor' ? iconCatalog : custom3D;
   const activeSubcategories = useMemo(() => {
     if (category === 'all') return [];
+    if (collection === '3d') {
+      return [...new Set(custom3D.filter(item => item.category === category).map(item => item.subcategory))];
+    }
     return categoryData.find((item) => item.id === category)?.subtopics || [];
-  }, [category]);
+  }, [category, collection]);
 
   const filtered = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -175,11 +178,23 @@ export default function IconLibrary({ theme = 'light' }) {
     toastTimer.current = window.setTimeout(() => setToast(''), 2200);
   };
 
-  const changeCollection = (next) => {
+  const resetCollection = (next) => {
+    setQuery('');
     setCollection(next);
     setCategory('all');
     setSubcategory('all');
     setSelected(null);
+  };
+
+  useEffect(() => {
+    const sync = () => resetCollection(location.hash === '#icon-library-3d' ? '3d' : 'phosphor');
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  const changeCollection = (next) => {
+    history.replaceState(null, '', next === '3d' ? '#icon-library-3d' : '#icon-library');
+    resetCollection(next);
   };
 
   const chooseCategory = (next) => {
@@ -190,28 +205,37 @@ export default function IconLibrary({ theme = 'light' }) {
   const chooseItem = (item) => setSelected({ ...item, collection });
 
   const getSelectedSvg = async () => {
-    if (!selected) return null;
-    const path = selected.collection === 'phosphor'
-      ? `/icons/phosphor/${WEIGHT_FOLDER[weight]}/${selected.name}.svg`
-      : selected.file;
-    const raw = await loadLocalSvg(path);
-    return selected.collection === 'phosphor'
-      ? colourSvg(raw, size, primaryColor, secondaryColor, weight === 'Duotone')
-      : raw;
+    const raw = await loadLocalSvg(`/icons/phosphor/${WEIGHT_FOLDER[weight]}/${selected.name}.svg`);
+    return colourSvg(raw, size, primaryColor, secondaryColor, weight === 'Duotone');
   };
 
-  const copySvg = async () => {
+  const copyAsset = async () => {
     try {
+      if (selected.collection === '3d') {
+        const png = fetch(selected.file).then(response => {
+          if (!response.ok) throw new Error('Image unavailable');
+          return response.blob();
+        });
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+        return notify('PNG copied to clipboard');
+      }
       const svg = await getSelectedSvg();
       if (!svg) return notify('Unable to generate SVG');
       await navigator.clipboard.writeText(svg);
       notify('SVG copied to clipboard');
     } catch {
-      notify('Unable to copy SVG');
+      notify('Unable to copy. Try downloading the file.');
     }
   };
 
-  const downloadSvg = async () => {
+  const downloadAsset = async () => {
+    if (selected.collection === '3d') {
+      const link = document.createElement('a');
+      link.href = selected.file;
+      link.download = selected.name + '.png';
+      link.click();
+      return;
+    }
     try {
       const svg = await getSelectedSvg();
       if (!svg) return notify('Unable to generate SVG');
@@ -219,7 +243,7 @@ export default function IconLibrary({ theme = 'light' }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `${selected.name}-${selected.collection === 'phosphor' ? weight.toLowerCase() : '3d'}.svg`;
+      link.download = `${selected.name}-${weight.toLowerCase()}.svg`;
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -235,7 +259,8 @@ export default function IconLibrary({ theme = 'light' }) {
     const path = selected.collection === 'phosphor'
       ? `/icons/phosphor/${WEIGHT_FOLDER[weight]}/${selected.name}.svg`
       : selected.file;
-    const snippet = `<img src="${path}" width="${size}" height="${size}" alt="${titleCase(selected.name)}" />`;
+    const displaySize = selected.collection === '3d' ? 192 : size;
+    const snippet = `<img src="${path}" width="${displaySize}" height="${displaySize}" alt="${selected.label || titleCase(selected.name)}" />`;
     try {
       await navigator.clipboard.writeText(snippet);
       notify('Local usage snippet copied');
@@ -253,7 +278,8 @@ export default function IconLibrary({ theme = 'light' }) {
           <div className="eyebrow">BRAND FOUNDATION / ICONOGRAPHY</div>
           <h1>Icon library<span className="il-period">.</span></h1>
           <p className="section-description">
-            1,512 Phosphor icons, six local weights and eight custom 3D assets. Everything is bundled with this project.
+            1,512 Phosphor icons, six local weights and {custom3D.length} 3D assets. {' '}
+            {collection === '3d' && <a href="#icons-3d" style={{color: 'inherit'}}>3D icon guidelines</a>}
           </p>
         </div>
         <div className="il-total">
@@ -288,7 +314,7 @@ export default function IconLibrary({ theme = 'light' }) {
             <label>COLLECTION</label>
             <div className="il-segmented">
               <button type="button" className={collection === 'phosphor' ? 'selected' : ''} onClick={() => changeCollection('phosphor')}>2D Phosphor <span>1,512</span></button>
-              <button type="button" className={collection === '3d' ? 'selected' : ''} onClick={() => changeCollection('3d')}>3D Assets <span>8</span></button>
+              <button type="button" className={collection === '3d' ? 'selected' : ''} onClick={() => changeCollection('3d')}>3D Assets <span>{custom3D.length}</span></button>
             </div>
           </div>
           <div className="il-field">
@@ -360,12 +386,12 @@ export default function IconLibrary({ theme = 'light' }) {
 
       {filtered.length > 0 ? (
         <>
-          <div className="il-grid">
+          <div className="il-grid" data-collection={collection}>
             {visibleItems.map((item) => (
               <button type="button" key={`${collection}-${item.name}`} className="il-icon-card" onClick={() => chooseItem(item)}>
                 <div className="il-icon-visual">
                   {collection === '3d'
-                    ? <img className="il-asset-image" src={item.file} alt={item.label} loading="lazy"/>
+                    ? <img className="il-asset-image" src={`/icons/3d/previews/${item.name}.webp`} alt={item.label} loading="lazy"/>
                     : <IconPreview item={item} collection={collection} size={size} weight={weight} primaryColor={primaryColor} secondaryColor={secondaryColor}/>
                   }
                 </div>
@@ -398,7 +424,7 @@ export default function IconLibrary({ theme = 'light' }) {
         <div className="il-backdrop" onMouseDown={() => setSelected(null)}>
           <aside className="il-detail-panel" onMouseDown={(event) => event.stopPropagation()}>
             <div className="il-detail-header">
-              <div><span className="il-kicker">LOCAL ASSET DETAILS</span><strong>{titleCase(selected.name)}</strong></div>
+              <div><span className="il-kicker">LOCAL ASSET DETAILS</span><strong>{selected.label || titleCase(selected.name)}</strong></div>
               <button type="button" onClick={() => setSelected(null)} aria-label="Close details"><X size={18}/></button>
             </div>
 
@@ -410,7 +436,7 @@ export default function IconLibrary({ theme = 'light' }) {
             </div>
 
             <div className="il-detail-identity">
-              <div><h2>{titleCase(selected.label || selected.name)}</h2><p>{selected.collection === 'phosphor' ? 'Local Phosphor SVG' : 'Custom Hosteller 3D SVG'}</p></div>
+              <div><h2>{selected.label || titleCase(selected.name)}</h2><p>{selected.collection === 'phosphor' ? 'Local Phosphor SVG' : 'Hosteller 3D · Transparent PNG · 768 × 768'}</p></div>
               <span>{titleCase(selected.category)}</span>
             </div>
 
@@ -442,16 +468,16 @@ export default function IconLibrary({ theme = 'light' }) {
 
             <div className="il-detail-specs">
               <div><span>COLLECTION</span><strong>{selected.collection === 'phosphor' ? 'Phosphor' : 'Custom 3D'}</strong></div>
-              <div><span>WEIGHT</span><strong>{selected.collection === 'phosphor' ? weight : 'Custom asset'}</strong></div>
+              <div><span>{selected.collection === 'phosphor' ? 'WEIGHT' : 'SIZE'}</span><strong>{selected.collection === 'phosphor' ? weight : '768 × 768 px'}</strong></div>
               <div><span>CATEGORY</span><strong>{titleCase(selected.category)}</strong></div>
               <div><span>SUBCATEGORY</span><strong>{selected.subcategory || '—'}</strong></div>
-              <div><span>FORMAT</span><strong>Local SVG</strong></div>
+              <div><span>FORMAT</span><strong>{selected.collection === 'phosphor' ? 'Local SVG' : 'Transparent PNG'}</strong></div>
             </div>
 
             <div className="il-detail-actions">
-              <button type="button" className="primary" onClick={copySvg}><Copy size={15}/> Copy SVG</button>
+              <button type="button" className="primary" onClick={copyAsset}><Copy size={15}/> Copy {selected.collection === 'phosphor' ? 'SVG' : 'PNG'}</button>
               <div className="il-detail-action-row">
-                <button type="button" onClick={downloadSvg}><Download size={15}/> Download</button>
+                <button type="button" onClick={downloadAsset}><Download size={15}/> Download</button>
                 <button type="button" onClick={copyUsage}><Copy size={15}/> Copy local usage</button>
               </div>
             </div>

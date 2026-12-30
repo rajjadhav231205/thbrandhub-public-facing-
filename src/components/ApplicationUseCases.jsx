@@ -1,17 +1,15 @@
 import React from 'react';
 import { ArrowUpRight, MapPin, Sparkles } from 'lucide-react';
-import MotionLayer from './MotionLayer.jsx';
 import { USE_CASES } from '../data/useCases.js';
 
 function Logo({ textColor }) {
   return <img className={`usecase-logo ${textColor === '#FAFAEF' ? 'logo-invert' : ''}`} src="/hosteller-logo.png" alt="The Hosteller" />;
 }
 
-function PreviewArtwork({ item, gradientCSS, colors, textColor, headline, description, cta, photo, motion }) {
+function PreviewArtwork({ item, gradientCSS, colors, textColor, headline, description, cta, photo }) {
   const shared = { background:gradientCSS, color:textColor, '--uc-a':colors[0], '--uc-b':colors[colors.length - 1] };
   const imageStyle = photo ? { backgroundImage:`linear-gradient(180deg,rgba(24,24,24,.06),rgba(24,24,24,.64)),url(${photo})` } : {};
   return <div className={`usecase-art usecase-${item.layout}`} style={shared}>
-    <MotionLayer settings={motion} colors={colors} gradientCSS={gradientCSS} />
 
     {item.layout === 'editorial' && <>
       <div className="editorial-giant" aria-hidden="true">GO</div>
@@ -77,12 +75,12 @@ function PreviewArtwork({ item, gradientCSS, colors, textColor, headline, descri
   </div>;
 }
 
-export default function ApplicationUseCases({ gradientCSS, colors, textColor, headline, description, cta, photo, motion }) {
+export default function ApplicationUseCases({ gradientCSS, colors, textColor, headline, description, cta, photo }) {
   return <section className="use-cases-section">
     <div className="use-cases-heading"><div><div className="eyebrow">04 / HOSTELLER APPLICATIONS</div><h2>Curated use case library</h2><p>Eight original Hosteller-ready layouts, informed by your reference board and built with the six approved colours.</p></div><span className="use-cases-count">{USE_CASES.length} CURATED LAYOUTS</span></div>
     <div className="use-cases-grid">
       {USE_CASES.map((item,index) => <article className="usecase-card" key={item.id}>
-        <div className="usecase-stage"><PreviewArtwork item={item} gradientCSS={gradientCSS} colors={colors} textColor={textColor} headline={headline} description={description} cta={cta} photo={photo} motion={motion}/></div>
+        <div className="usecase-stage"><PreviewArtwork item={item} gradientCSS={gradientCSS} colors={colors} textColor={textColor} headline={headline} description={description} cta={cta} photo={photo}/></div>
         <div className="usecase-meta"><div><span className="usecase-index">{String(index+1).padStart(2,'0')} / {item.format}</span><h3>{item.title}</h3><p>{item.role}</p></div></div>
         <div className="usecase-inspiration"><strong>Visual cue</strong><span>{item.inspiration}</span></div>
       </article>)}

@@ -2,16 +2,6 @@ import React from 'react';
 import { ArrowUpRight, Command, Search, SunMoon, BookOpen } from 'lucide-react';
 
 const PAGE_CONTENT = {
-  'data-visualization': {
-    kicker: 'BRAND FOUNDATION / WORKING NOTES',
-    title: 'Data visualization',
-    description: 'There is no dedicated data-visualization chapter in the local Brand Foundation snapshot. These are practical workspace notes, not newly approved brand rules.',
-    cards: [
-      ['Clarity first', 'Use direct labels, clear units and a visible source. Avoid decoration that makes values harder to compare.'],
-      ['Use the type system', 'Use DM Sans for labels and IBM Plex Mono for compact data values where appropriate. Keep hierarchy consistent.'],
-      ['Stay within the palette', 'Use the six approved solid colours for chart series and states. Check contrast before publishing.'],
-    ],
-  },
   'whats-new': {
     kicker: 'LOCAL HUB / RELEASE NOTES',
     title: "What's new",
@@ -19,7 +9,7 @@ const PAGE_CONTENT = {
     cards: [
       ['Brand Foundation navigation', 'A left-panel hierarchy inspired by the IBM Design Language navigation, with searchable local pages.'],
       ['Home search', 'A central gradient-glow search field and a keyboard shortcut for quick navigation.'],
-      ['Gradient workspace', 'Generator, 30 directional gradients, local references, motion experiments and curated application previews.'],
+      ['Gradient workspace', 'Gradient presets, downloadable artwork and visual references.'],
     ],
   },
   'help-shortcuts': {
@@ -39,7 +29,7 @@ const PAGE_CONTENT = {
     cards: [
       ['Local-first', 'Guidelines, inspiration images and application previews are bundled with the project and load locally.'],
       ['Source of truth', 'Use the official Hosteller Brand Foundation for the latest approved rules and asset masters.'],
-      ['Experimental work', 'Gradient and continuous-motion experiments are exploratory. They are not automatically approved brand assets.'],
+      ['Experimental work', 'Gradient experiments are exploratory. They are not automatically approved brand assets.'],
     ],
   },
 };

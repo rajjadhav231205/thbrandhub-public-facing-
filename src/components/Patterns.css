@@ -1,0 +1,30 @@
+.pt {container-type:inline-size}
+.pt button,.pt a,.pt select {color:inherit;font:inherit;background:none;border:none;padding:0;text-align:left}
+.pt a,.pt nav button {font-size:14px;text-underline-offset:4px}
+.pt nav button:hover {text-decoration:underline}
+.pt section {scroll-margin-top:56px}
+.pt h2 {font-size:27px;font-weight:500;letter-spacing:-.035em;margin:0 0 18px}
+.pt p {font-size:14px;line-height:1.55;color:var(--ui-muted);max-width:68ch;margin:8px 0 18px}
+.pt-library,.pt-split,.pt-motifs,.pt-examples {display:grid;gap:30px 18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pt-library>div {display:flex;flex-direction:column}
+.pt-library a {margin-top:auto;align-self:start}
+.pt-library img,.pt-mixed {display:block;width:100%;aspect-ratio:1;border-radius:9px;margin-bottom:14px}
+.pt-library button:is(:hover,[aria-pressed=true]) img {outline:2px solid var(--ui-text);outline-offset:3px}
+.pt-split {grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;align-items:start;margin:24px 0}
+.pt-stage {background:var(--ui-panel-alt);perspective:900px;overflow:hidden}
+.pt-art {aspect-ratio:1;position:relative}
+.pt-mode-2 .pt-art {transform:rotateY(32deg) scale(.78);box-shadow:0 12px 26px #0003}
+.pt-mode-1 .pt-art:after {content:'';position:absolute;inset:0;background-image:linear-gradient(#408bff 1px,transparent 1px),linear-gradient(90deg,#408bff 1px,transparent 1px),linear-gradient(#408bff99 1px,transparent 1px),linear-gradient(90deg,#408bff99 1px,transparent 1px);background-size:calc(4 * var(--cell)) calc(4 * var(--cell)),calc(4 * var(--cell)) calc(4 * var(--cell)),var(--cell) var(--cell),var(--cell) var(--cell)}
+.pt select {background:var(--ui-panel);width:100%;font-size:19px;padding:10px;border:1px solid var(--ui-border)}
+.pt small {font:11px 'IBM Plex Mono',monospace;letter-spacing:.12em}
+.pt-options {display:flex;gap:6px;margin:6px 0 16px}
+.pt-options button,.pt-motifs button {border:1px solid var(--ui-border);padding:10px;font-size:14px;border-radius:6px}
+.pt button[aria-pressed=true]:not(.pt-library button) {background:#ffe700;color:#181818;opacity:1}
+.pt-motifs,.pt-examples {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pt-motifs button {background:#fafaef;color:#181818;text-align:center;font-weight:600;padding:14px 3px}
+.pt-motifs img {width:50px;display:block;margin:0 auto 6px}
+.pt-motifs span {display:block;font-size:12px;font-weight:400;margin-top:4px}
+.pt h3 {font-size:18px;font-weight:500;margin:14px 0}
+.pt figure {margin:0}
+.pt figure div {aspect-ratio:1.6}
+@container(max-width:800px){.pt-library{grid-template-columns:repeat(2,minmax(0,1fr))}.pt-split,.pt-examples{grid-template-columns:1fr;gap:22px}.pt-motifs button{font-size:12px}}

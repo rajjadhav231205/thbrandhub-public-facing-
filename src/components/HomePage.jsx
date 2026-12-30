@@ -34,12 +34,9 @@ export default function HomePage({ items, onNavigate }) {
   return (
     <section className="home-page">
       <div className="home-search-composition">
-        <div className="home-kicker">THE HOSTELLER / BRAND FOUNDATION</div>
         <h1>What are you looking for?</h1>
-        <p className="home-description">Search the brand system, explore gradients or find a design reference.</p>
 
         <div className={`home-search-shell ${focused ? 'is-focused' : ''}`}>
-          <div className="home-search-glow" aria-hidden="true" />
           <label className="home-search-field">
             <Search size={20} strokeWidth={1.8} />
             <input
@@ -49,7 +46,7 @@ export default function HomePage({ items, onNavigate }) {
               onFocus={() => setFocused(true)}
               onBlur={() => window.setTimeout(() => setFocused(false), 140)}
               onKeyDown={handleKeyDown}
-              placeholder="Search gradients, typography, motion..."
+              placeholder="Search guidelines, assets and tools"
               aria-label="Search the Hosteller brand hub"
             />
             <kbd><Command size={12} /> SPACE</kbd>
@@ -65,10 +62,9 @@ export default function HomePage({ items, onNavigate }) {
           </div>}
         </div>
 
-        <div className="home-shortcut-note">PRESS <kbd><Command size={11} /> SPACE</kbd> ANYWHERE TO OPEN QUICK SEARCH</div>
 
         <div className="home-quick-links">
-          {items.filter((item) => ['generator', 'directory', 'references', 'palette'].includes(item.id)).map((item) => (
+          {items.filter((item) => ['guide-logo', 'icon-library', 'directory', 'palette'].includes(item.id)).map((item) => (
             <button type="button" key={item.id} onClick={() => onNavigate(item.id)}>{item.label}<ArrowUpRight size={13} /></button>
           ))}
         </div>

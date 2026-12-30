@@ -1175,7 +1175,7 @@
 
 /* TABLET */
 
- (max-width: 1180px)  {
+@media (max-width: 1180px)  {
   .photo-studio-embedded .sidebar {
     width: 224px;
     flex-basis: 224px;
@@ -1194,7 +1194,7 @@
   }
 }
 
- (max-width: 900px)  {
+@media (max-width: 900px)  {
   .photo-studio-embedded .sidebar {
     width: 76px;
     flex-basis: 76px;
@@ -1277,7 +1277,7 @@
 
 /* MOBILE */
 
- (max-width: 650px)  {
+@media (max-width: 650px)  {
   .photo-studio-embedded .app-shell {
     display: block;
   }
@@ -1499,7 +1499,7 @@
   }
 }
 
- (prefers-reduced-motion: reduce)  {
+@media (prefers-reduced-motion: reduce)  {
   .photo-studio-embedded *, .photo-studio-embedded *::before, .photo-studio-embedded *::after {
     scroll-behavior: auto !important;
     animation-duration: .01ms !important;

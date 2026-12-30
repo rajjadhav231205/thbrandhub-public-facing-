@@ -41,18 +41,8 @@ export const BRAND_GUIDELINES = [
   },
   {
     id: 'logo', number: '03', title: 'Logo', category: 'Identity',
-    summary: 'Use the genuine V4 master files. The wordmark and backpacker mark are single-colour vectors that recolour cleanly to approved grounds.',
+    summary: 'Choose the right artwork, measure its clear space and check how it reads on colour and photography.',
     sourceUrl: `${base}/logo`,
-    highlights: [
-      { title: 'Wordmark', body: 'The primary lockup. The two travellers form the double L of Hosteller.' },
-      { title: 'Backpacker mark', body: 'The two travellers on their own. Use it instead of the wordmark, never beside it in the same composition.' },
-      { title: 'Clearspace', body: 'Keep at least one cap height of the wordmark clear on every side.' },
-    ],
-    sections: [
-      { title: 'Approved grounds', bullets: ['Ink on Cream for editorial and documents.', 'Cream on Ink for dark scenes and masterbrand covers.', 'Ink on Yellow for stickers, merch and the close.', 'Ink on Soft Tint for quiet support surfaces.'] },
-      { title: 'Never do this', bullets: ['Stretch, squash, rotate or outline the mark.', 'Add shadows, gradients, effects, circles or patches.', 'Use unapproved colours or let the mark disappear into a busy photograph.', 'Redraw, trace, retype or AI-generate either mark.'] },
-      { title: 'Permanent applications', body: 'Before the logo is applied to fabricated or permanent work, such as facade boards or lit signs, send the artwork to Brand & Creative for review.' },
-    ],
   },
   {
     id: 'typography', number: '05', title: 'Typography', category: 'Identity',
@@ -66,44 +56,6 @@ export const BRAND_GUIDELINES = [
     sections: [
       { title: 'Hierarchy', bullets: ['Display: Roboto Slab 400, 44–88px, line-height 1.02.', 'Headline: Roboto Slab 400, 30–52px, line-height 1.06.', 'Sub-head: Roboto Slab 500, 22–28px.', 'Card heading: Roboto Slab 500, 18–20px.', 'Body: DM Sans 400, 16–18px, line-height 1.45.', 'Kicker: DM Sans 700, 11–12px, uppercase, 0.14em tracking.', 'Data: IBM Plex Mono 400, 10–11px, uppercase, 0.12em tracking.'] },
       { title: 'Craft rules', bullets: ['No ALL CAPS headlines.', 'The close always breaks into two complete lines.', 'Prices and the rupee sign always use DM Sans.', 'Polaroid captions use Caveat, never mono.'] },
-    ],
-  },
-  {
-    id: 'motion', number: '06', title: 'Motion', category: 'Design system',
-    summary: 'Motion is tactile and interaction-led. One orchestrated entrance, then stillness. Feedback is immediate and settles calmly.',
-    sourceUrl: `${base}/motion`,
-    metrics: [
-      { value: '700ms', label: 'Entrance' }, { value: '80ms', label: 'Sibling stagger' },
-      { value: '16px', label: 'Entrance rise' }, { value: '3px', label: 'Hover lift' },
-    ],
-    highlights: [
-      { title: 'Tactile and interaction-led', body: 'Motion follows a tap, scroll or arrival and feels pressed. Raised buttons sink on press; cards lift on hover.' },
-      { title: 'One moment per screen', body: 'One orchestrated entrance, then stillness. Do not animate everything at once.' },
-      { title: 'Easeful, never bouncy', body: 'No spring overshoot or wobble. Things settle.' },
-      { title: 'Light follows the hand', body: 'A soft, low-strength Yellow light may gather near the pointer on hover.' },
-      { title: 'Direction means something', body: 'Forward moves right, back moves left, sheets rise from below and close downward.' },
-      { title: 'Quick to answer, calm to settle', body: 'Feedback starts as soon as a finger lands, then settles quietly.' },
-    ],
-    sections: [
-      { title: 'Approved easing', body: 'cubic-bezier(0.22, 1, 0.36, 1)' },
-      { title: 'Interaction states', bullets: ['Resting: show the natural surface.', 'Hover: lift 3px and deepen the shadow.', 'Press: sink 2px and tighten the shadow.', 'Keyboard focus: 2px Ink ring with 2px offset; never remove focus.'] },
-      { title: 'Motion restrictions', bullets: ['No decorative loops except loading states.', 'No parallax in new work.', 'No spin, flash, shake or bounce on large areas.', 'Respect prefers-reduced-motion and keep all content visible in its resting state.'] },
-      { title: 'Gradient Lab note', body: 'Continuous gradient loops and effect experiments in this studio are exploratory previews. They are not automatically approved Hosteller motion. Brand-facing work should follow the one-entrance-then-stillness principle.' },
-    ],
-  },
-  {
-    id: 'layout', number: '07', title: 'Layout', category: 'Design system',
-    summary: 'A 4px rhythm, generous margins, small type and squircles. Design for a 390px phone first, then expand to wide layouts.',
-    sourceUrl: `${base}/layout`,
-    metrics: [
-      { value: '4px', label: 'Base rhythm' }, { value: '390px', label: 'First viewport' },
-      { value: '44px', label: 'Target size' }, { value: '22px', label: 'Card radius' },
-    ],
-    sections: [
-      { title: 'Spacing scale', bullets: ['4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128px'] },
-      { title: 'Shape system', bullets: ['Card: 22px radius.', 'Button: 14px radius.', 'Squircle plate: superellipse n=5, about 30% softened corners.', 'Chip: fully rounded, reserved for status and small tags.', 'Circles are for people and avatars, not badges.'] },
-      { title: 'Responsive rules', bullets: ['Design at 390px first.', 'Use 12-column layouts for wide screens.', 'Aim for 44px interaction targets, never below 24px.', 'Use whole columns and generous section spacing.'] },
-      { title: 'Document decks', body: 'Presentation-style decks use landscape 297 × 167mm, Ink cover, Cream interior pages and Yellow close. A4 and other formats keep their own layouts.' },
     ],
   },
   {
@@ -139,32 +91,17 @@ export const BRAND_GUIDELINES = [
     ],
   },
   {
-    id: 'illustration', number: '10', title: 'Illustration & 3D', category: 'Visual language',
-    summary: 'Flat vector illustration is not used on master surfaces. Where photography cannot carry the idea, use matte, soft-touch clay 3D.',
+    id: 'illustration', number: '10', title: 'Illustration', category: 'Visual language',
+    summary: 'Freehand Ink contours with Yellow pattern motifs on Cream.',
     sourceUrl: `${base}/illustration`,
-    highlights: [
-      { title: 'Material', body: 'Matte, soft-touch clay. Never glossy and never metallic shine.' },
-      { title: 'Colour', body: 'Bodies use Cream, Ivory or brand Yellow. Realistic colour is reserved for metal, glass, wood and food.' },
-      { title: 'Camera', body: 'Isometric three-quarter view angled to the viewer’s left, about 35° rotation and 30° elevation.' },
-      { title: 'Ground', body: 'Generate on light grey #F2F2F2 so assets can be cut out cleanly. Do not bake text into the artwork.' },
-    ],
-    sections: [
-      { title: 'Depth rules', bullets: ['Depth comes from material, lighting and a soft contact shadow.', 'Use the approved solid palette and material-led lighting; do not add unapproved decorative gradient recipes.', 'No flat vector illustration on master surfaces.', 'No hard black offset patches or thick pill patches behind labels.', 'Icons shown in a row belong to one family and share visual size.'] },
-      { title: 'Black detailing', body: 'Matte black is reserved for small details such as tyres, canopies, grilles, cords and keyholes. Human figures may be black.' },
-    ],
   },
   {
     id: 'iconography', number: '11', title: 'Iconography', category: 'Visual language',
-    summary: 'Two icon languages, each with a clear job: Phosphor system icons for interface and wayfinding, premium clay 3D for meaning.',
+    summary: 'Use Phosphor for controls, amenities and wayfinding. Use 3D icons to highlight a stay, activity or travel moment.',
     sourceUrl: `${base}/iconography`,
-    highlights: [
-      { title: 'System icons', body: 'Use Phosphor for navigation, buttons, states, amenities and wayfinding.' },
-      { title: 'Two approved plates', body: 'A white glyph on an Ink squircle, or a dark outline glyph on a Yellow squircle.' },
-      { title: 'Clay 3D for meaning', body: 'Use the approved Asset Library family when an icon carries meaning rather than acting as a control.' },
-    ],
     sections: [
       { title: 'System icon rules', bullets: ['Squircle plates, never circles.', 'Plate radius about 30% of its size; glyph about half the plate.', 'Regular weight for outline glyphs; Bold only below 16px.', 'Icons in signatures and small marks sit directly on the ground.', 'The old broken-line website style and off-register Yellow blob are retired.'] },
-      { title: 'Clay 3D rules', body: 'Use one family, one camera, one material family and one light. Show icons isolated on the surface with a soft contact shadow, never in a box or on a plate.' },
+      { title: '3D icon rules', body: 'Use the shared studio lighting and satin materials. Place the transparent PNG directly on a quiet surface and preserve the full canvas.' },
     ],
   },
   {
@@ -211,7 +148,7 @@ export const BRAND_GUIDELINES = [
       { title: 'Pending / Retired', body: 'Pending means do not invent the missing asset or approval. Retired material is kept for history and must not be used in new work.' },
     ],
     sections: [
-      { title: 'Official downloads', bullets: ['Wordmark SVG and backpacker mark SVG from the Brand & Asset Library.', 'Palette as CSS and JSON.', 'Design tokens JSON covering colour, type, spacing, radii and motion.', 'Brand file for AI, which contains the current rules and file links.'] },
+      { title: 'Official downloads', bullets: ['Wordmark SVG and backpacker mark SVG from the Brand & Asset Library.', 'Palette as CSS and JSON.', 'Design tokens JSON covering colour, type, spacing and radii.', 'Brand file for AI, which contains the current rules and file links.'] },
       { title: 'Source of truth', body: 'Brand rules are owned by Brand & Creative. The official Foundation release is version 2.5, dated 25 November 2026. Check the live source before permanent or public-facing work.' },
       { title: 'Rule register', body: 'The register records each rule’s ID, owner, source, status and date. Candidate or pending items are not treated as approved assets.' },
     ],
@@ -226,10 +163,10 @@ export const GUIDELINE_NAV_GROUPS = [
     { id: 'logo', label: 'Logo' }, { id: 'typography', label: 'Typography' },
   ] },
   { id: 'design-system', label: 'Design system', items: [
-    { id: 'motion', label: 'Motion' }, { id: 'layout', label: 'Layout' }, { id: 'components', label: 'Components' },
+    { id: 'components', label: 'Components' },
   ] },
   { id: 'visual-language', label: 'Visual language', items: [
-    { id: 'photography', label: 'Photography' }, { id: 'illustration', label: 'Illustration & 3D' }, { id: 'iconography', label: 'Iconography' },
+    { id: 'photography', label: 'Photography' }, { id: 'illustration', label: 'Illustration' }, { id: 'iconography', label: 'Iconography' },
   ] },
   { id: 'expression', label: 'Expression', items: [
     { id: 'language', label: 'Language' }, { id: 'applications', label: 'Applications' },

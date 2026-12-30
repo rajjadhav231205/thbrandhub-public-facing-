@@ -555,7 +555,7 @@
   margin: 0;
 }
 
- (max-width: 1000px)  {
+@media (max-width: 1000px)  {
   .photo-studio-embedded .builder-layout {
     grid-template-columns: 1fr;
   }
@@ -569,7 +569,7 @@
   }
 }
 
- (max-width: 650px)  {
+@media (max-width: 650px)  {
   .photo-studio-embedded .builder-topbar {
     padding: 0 16px;
   }
